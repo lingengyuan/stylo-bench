@@ -1,0 +1,30 @@
+[   0.1s] Loaded 120 chapters | masked 24,295 mentions
+[   0.8s] Ch.67 variants: {'chengyi': 9397, 'liezang': 12591, 'wiki_chenggao': 8807}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:47<02:22, 47.59s/it]Fetching 4 files: 100%|██████████| 4/4 [00:47<00:00, 11.90s/it]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:34,  3.56it/s]Loading weights:   1%|          | 2/339 [00:00<01:32,  3.63it/s]Loading weights:   1%|          | 4/339 [00:00<00:52,  6.33it/s]Loading weights:   5%|▍         | 16/339 [00:00<00:10, 29.47it/s]Loading weights:   8%|▊         | 28/339 [00:00<00:06, 47.16it/s]Loading weights:  12%|█▏        | 40/339 [00:01<00:04, 60.70it/s]Loading weights:  15%|█▌        | 52/339 [00:01<00:04, 70.46it/s]Loading weights:  19%|█▉        | 64/339 [00:01<00:03, 77.57it/s]Loading weights:  22%|██▏       | 76/339 [00:01<00:03, 82.33it/s]Loading weights:  26%|██▌       | 88/339 [00:01<00:02, 86.04it/s]Loading weights:  29%|██▉       | 100/339 [00:01<00:02, 88.61it/s]Loading weights:  33%|███▎      | 112/339 [00:01<00:02, 90.24it/s]Loading weights:  37%|███▋      | 124/339 [00:01<00:02, 91.66it/s]Loading weights:  40%|████      | 136/339 [00:02<00:02, 92.70it/s]Loading weights:  44%|████▎     | 148/339 [00:02<00:02, 93.33it/s]Loading weights:  47%|████▋     | 160/339 [00:02<00:01, 93.63it/s]Loading weights:  51%|█████     | 172/339 [00:02<00:01, 93.87it/s]Loading weights:  54%|█████▍    | 184/339 [00:02<00:01, 93.97it/s]Loading weights:  58%|█████▊    | 196/339 [00:02<00:01, 94.04it/s]Loading weights:  61%|██████▏   | 208/339 [00:02<00:01, 93.96it/s]Loading weights:  65%|██████▍   | 220/339 [00:03<00:01, 93.76it/s]Loading weights:  68%|██████▊   | 232/339 [00:03<00:01, 94.13it/s]Loading weights:  72%|███████▏  | 244/339 [00:03<00:01, 94.51it/s]Loading weights:  76%|███████▌  | 256/339 [00:03<00:00, 94.60it/s]Loading weights:  79%|███████▉  | 268/339 [00:03<00:00, 94.60it/s]Loading weights:  83%|████████▎ | 280/339 [00:03<00:00, 94.74it/s]Loading weights:  86%|████████▌ | 292/339 [00:03<00:00, 95.06it/s]Loading weights:  90%|████████▉ | 304/339 [00:03<00:00, 95.27it/s]Loading weights:  93%|█████████▎| 316/339 [00:04<00:00, 95.01it/s]Loading weights:  97%|█████████▋| 328/339 [00:04<00:00, 94.89it/s]Loading weights: 100%|██████████| 339/339 [00:04<00:00, 79.85it/s]
+[  79.1s] Loaded Qwen/Qwen2.5-7B on cuda (28 layers)
+[  79.1s] Starting raw layer sweep...
+[ 380.5s] Raw sweep done: L4:99.2%, L8:98.3%, L12:96.7%, L16:98.3%, L20:98.3%, L24:98.3%, L28:98.3%
+[ 380.5s] Starting <PERSON>-masked layer sweep...
+[ 682.8s] Masked sweep done: L4:98.3%, L8:97.5%, L12:96.7%, L16:98.3%, L20:98.3%, L24:95.8%, L28:98.3%
+[ 682.8s] Starting cross-lingual benchmarks at L4...
+[ 861.0s] Federalist HM=92.3% Disp=10/12
+[ 861.0s] Henry VIII LOO=15/17 III.ii-a=True III.ii-b=True
+[ 861.0s] Starting 5-fold QLoRA RAW...
+[raw] fold_0: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[raw] fold_1: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[raw] fold_2: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[raw] fold_3: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[raw] fold_4: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[3525.2s] QLoRA RAW done acc=99.17% ch67=+0.0118
+[3525.2s] Starting 5-fold QLoRA MASKED...
+[masked] fold_0: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[masked] fold_1: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[masked] fold_2: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[masked] fold_3: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[masked] fold_4: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[6196.1s] QLoRA MASKED done acc=98.33% ch67=+0.0118
+[6196.1s] Ch.67 triple-manuscript raw: {'chengyi': {'nll_pre80': 3.88085, 'nll_post80': 3.86908, 'delta_nll': 0.01177}, 'liezang': {'nll_pre80': 4.47335, 'nll_post80': 4.45518, 'delta_nll': 0.01817}, 'wiki_chenggao': {'nll_pre80': 4.12373, 'nll_post80': 4.10261, 'delta_nll': 0.02112}}
+[6196.1s] Ch.67 triple-manuscript masked: {'chengyi': {'nll_pre80': 3.8157, 'nll_post80': 3.80389, 'delta_nll': 0.01181}, 'liezang': {'nll_pre80': 4.38661, 'nll_post80': 4.3447, 'delta_nll': 0.04191}, 'wiki_chenggao': {'nll_pre80': 4.04038, 'nll_post80': 3.99533, 'delta_nll': 0.04505}}
+[6196.1s] ALL DONE!

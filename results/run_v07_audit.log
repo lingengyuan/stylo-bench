@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:32,  3.64it/s]Loading weights:   1%|          | 2/339 [00:00<01:32,  3.65it/s]Loading weights:   1%|▏         | 5/339 [00:00<00:36,  9.07it/s]Loading weights:   5%|▌         | 17/339 [00:00<00:09, 33.12it/s]Loading weights:   9%|▊         | 29/339 [00:00<00:06, 50.85it/s]Loading weights:  12%|█▏        | 41/339 [00:01<00:04, 63.69it/s]Loading weights:  16%|█▌        | 53/339 [00:01<00:03, 72.73it/s]Loading weights:  19%|█▉        | 65/339 [00:01<00:03, 79.05it/s]Loading weights:  23%|██▎       | 77/339 [00:01<00:03, 83.73it/s]Loading weights:  26%|██▋       | 89/339 [00:01<00:02, 86.88it/s]Loading weights:  30%|██▉       | 101/339 [00:01<00:02, 89.13it/s]Loading weights:  33%|███▎      | 113/339 [00:01<00:02, 90.62it/s]Loading weights:  37%|███▋      | 125/339 [00:01<00:02, 91.96it/s]Loading weights:  40%|████      | 137/339 [00:02<00:02, 92.77it/s]Loading weights:  44%|████▍     | 149/339 [00:02<00:02, 93.27it/s]Loading weights:  47%|████▋     | 161/339 [00:02<00:01, 93.76it/s]Loading weights:  51%|█████     | 173/339 [00:02<00:01, 94.05it/s]Loading weights:  55%|█████▍    | 185/339 [00:02<00:01, 93.95it/s]Loading weights:  58%|█████▊    | 197/339 [00:02<00:01, 93.78it/s]Loading weights:  62%|██████▏   | 209/339 [00:02<00:01, 93.62it/s]Loading weights:  65%|██████▌   | 221/339 [00:02<00:01, 93.08it/s]Loading weights:  69%|██████▊   | 233/339 [00:03<00:01, 93.39it/s]Loading weights:  72%|███████▏  | 245/339 [00:03<00:01, 93.38it/s]Loading weights:  76%|███████▌  | 257/339 [00:03<00:00, 93.40it/s]Loading weights:  79%|███████▉  | 269/339 [00:03<00:00, 93.33it/s]Loading weights:  83%|████████▎ | 281/339 [00:03<00:00, 93.39it/s]Loading weights:  86%|████████▋ | 293/339 [00:03<00:00, 93.67it/s]Loading weights:  90%|████████▉ | 305/339 [00:03<00:00, 93.86it/s]Loading weights:  94%|█████████▎| 317/339 [00:03<00:00, 93.86it/s]Loading weights:  97%|█████████▋| 329/339 [00:04<00:00, 93.71it/s]Loading weights: 100%|██████████| 339/339 [00:04<00:00, 81.01it/s]
+[  14.0s] Loaded Qwen/Qwen2.5-7B on cuda
+[  14.0s] 1/7 Zero-shot base-model NLL_base...
+[ 528.1s]   NLL_base P1=2.9643 vs P2=4.1589, rho=0.778
+[ 528.1s] 2/7 Pretraining memorization log-prob probe...
+[ 532.8s]   Memorization diffs (Gao-Cao): Ch.19 (Pre80)=-4.08, Ch.64 (Pre80 no-Zhiyan)=-4.69, Ch.67 Liezang=-4.38, Ch.67 ChengYi=-4.64, Ch.80 (Pre80)=-4.18, Ch.81 (Post80)=-4.29, Ch.100 (Post80)=-4.42
+[ 532.8s] 3/7 Cross-lingual full layer sweep (Federalist + Henry VIII)...
+[ 715.6s]   Fed sweep: L4:92.3%(10/12), L8:90.8%(6/12), L12:80.0%(5/12), L16:81.5%(6/12), L20:87.7%(8/12), L24:81.5%(8/12), L28:81.5%(5/12)
+[ 715.6s]   H8 sweep:  L4:15/17, L8:15/17, L12:15/17, L16:15/17, L20:14/17, L24:15/17, L28:15/17
+[ 715.6s] 4/7 Placebo, permutation null, and shortcut ablation battery (L4 & L20)...
+[1437.7s]   Ablation punct_stripped: L4=98.33% (Ch67=91.6%) L20=97.50%
+[1735.8s]   Ablation person_plus_punct: L4=98.33% (Ch67=98.5%) L20=97.50%
+[2034.7s]   Ablation person_plus_formula: L4=98.33% (Ch67=99.5%) L20=98.33%
+[2333.4s]   Ablation prose_only: L4=99.17% (Ch67=92.9%) L20=98.33%
+[2563.5s]   Ablation narration_only: L4=99.17% (Ch67=97.8%) L20=95.83%
+[2812.3s]   Ablation dialogue_only: L4=97.50% (Ch67=67.5%) L20=98.33%
+[2812.3s] 5/7 Exposure-balanced QLoRA (32 vs 32) + seed=123 prototype on fold_0...
+[3882.5s]   Proto 32v32: {'n_pre': 32, 'n_post': 32, 'acc': 1.0, 'pre_mean': -0.1785, 'post_mean': 0.0441, 'abs_margin_ratio': 4.05}
+[3882.5s]   Proto 64v32 s123: {'n_pre': 64, 'n_post': 32, 'acc': 1.0, 'pre_mean': -0.1896, 'post_mean': 0.0602, 'abs_margin_ratio': 3.15}
+[3882.5s] 6/7 Intra-chapter chunk-level ΔNLL localization (Ch.64/67/80/81 held out)...
+[4291.6s] DEEP AUDIT ALL DONE!
