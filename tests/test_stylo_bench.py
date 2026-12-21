@@ -223,14 +223,46 @@ class TestStyloBench(unittest.TestCase):
 
     def test_v07_gpu_neural_forensics(self) -> None:
         data = json.loads((REPO_ROOT / "results/benchmark_results.json").read_text(encoding="utf-8"))
-        v7 = data["hongloumeng"].get("v07_gpu_neural")
-        if not v7:
-            self.skipTest("v0.7.0 Colab GPU results not yet merged into results/benchmark_results.json")
-        self.assertIn("layer_sweep", v7)
-        self.assertIn("qlora_nll_curve", v7)
-        self.assertIn("masked_person_nll_curve", v7)
-        self.assertIn("ch67_liezang_vs_chengyi_nll", v7)
-        self.assertGreater(len(v7["layer_sweep"]), 0)
+        self.assertEqual(data["version"], "0.7.0")
+        v7 = data["hongloumeng"]["v07_gpu_neural"]
+        # 1. Multi-layer frozen probe sweep (raw + <PERSON>-masked)
+        self.assertEqual(len(v7["layer_sweep"]), 7)
+        self.assertEqual(len(v7["masked_layer_sweep"]), 7)
+        self.assertGreaterEqual(v7["best_probe_accuracy"], 0.98)
+        # 2. 5-fold leak-free QLoRA ΔNLL (raw + <PERSON>-masked)
+        ql_raw = v7["qlora_nll_curve"]
+        ql_msk = v7["masked_person_nll_curve"]
+        self.assertEqual(len(ql_raw["delta_nll_120"]), 120)
+        self.assertEqual(len(ql_msk["delta_nll_120"]), 120)
+        self.assertGreaterEqual(ql_raw["accuracy"], 0.98)
+        self.assertGreaterEqual(ql_msk["accuracy"], 0.97)
+        self.assertGreater(ql_raw["ch67_delta_nll"], 0.0)
+        self.assertGreater(ql_msk["ch67_delta_nll"], 0.0)
+        self.assertLess(ql_raw["ch80_delta_nll"], 0.0)
+        self.assertGreater(ql_raw["ch81_delta_nll"], 0.0)
+        # 3. Ch.67 triple-manuscript held-out NLL showdown
+        c67_raw = v7["ch67_liezang_vs_chengyi_nll"]["raw"]
+        self.assertEqual(set(c67_raw.keys()), {"chengyi", "liezang", "wiki_chenggao"})
+        for k in ("chengyi", "liezang", "wiki_chenggao"):
+            self.assertGreater(c67_raw[k]["delta_nll"], 0.0)
+        # 4. Cross-lingual benchmarks (Federalist + Henry VIII)
+        h8 = v7["cross_lingual"]["henry_viii"]
+        self.assertEqual(h8["total_segments"], 17)
+        self.assertGreaterEqual(h8["loo_correct"], 15)
+        self.assertTrue(h8["act3_scene2_handover"]["III.ii-a_correct"])
+        self.assertTrue(h8["act3_scene2_handover"]["III.ii-b_correct"])
+        # 5. Deep statistical & confound audit (NLL_base residual still breaks at Ch.80)
+        sa = v7["statistical_audit"]
+        nb = sa["nll_base_confound"]
+        self.assertEqual(nb["nll_base_changepoint"]["primary_breakpoint"], 54)
+        self.assertEqual(nb["residual_changepoint"]["primary_breakpoint"], 80)
+        self.assertGreaterEqual(nb["residual_roc_auc"], 0.88)
+        self.assertEqual(sa["changepoints"]["gpu_qlora_raw"]["primary_breakpoint"], 80)
+        self.assertEqual(sa["changepoints"]["gpu_qlora_masked"]["primary_breakpoint"], 80)
+        # 6. Deep GPU audit artifacts present
+        da = v7["deep_audit"]
+        self.assertEqual(len(da["shortcut_ablations"]), 6)
+        self.assertEqual(da["qlora_prototypes"]["balanced_32v32_seed42"]["acc"], 1.0)
 
 
 if __name__ == "__main__":

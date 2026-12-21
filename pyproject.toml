@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stylo-bench"
-version = "0.6.0"
+version = "0.7.0"
 description = "Open-source computational stylometry forensic benchmark for The Federalist Papers and Dream of the Red Chamber"
 readme = "README.md"
 license = {text = "MIT"}
