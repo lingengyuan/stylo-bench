@@ -1,0 +1,30 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:30<01:30, 30.25s/it]Fetching 4 files:  50%|█████     | 2/4 [00:48<00:46, 23.05s/it]Fetching 4 files: 100%|██████████| 4/4 [00:48<00:00, 12.07s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<01:18,  3.71it/s]Loading weights:   1%|          | 2/291 [00:00<01:17,  3.73it/s]Loading weights:   1%|▏         | 4/291 [00:00<00:40,  7.05it/s]Loading weights:   4%|▍         | 13/291 [00:00<00:10, 25.52it/s]Loading weights:   8%|▊         | 22/291 [00:00<00:06, 39.13it/s]Loading weights:  11%|█         | 31/291 [00:01<00:05, 49.01it/s]Loading weights:  14%|█▎        | 40/291 [00:01<00:04, 56.22it/s]Loading weights:  17%|█▋        | 49/291 [00:01<00:03, 61.22it/s]Loading weights:  20%|█▉        | 58/291 [00:01<00:03, 64.69it/s]Loading weights:  23%|██▎       | 67/291 [00:01<00:03, 67.38it/s]Loading weights:  26%|██▌       | 76/291 [00:01<00:03, 69.31it/s]Loading weights:  29%|██▉       | 85/291 [00:01<00:02, 70.41it/s]Loading weights:  32%|███▏      | 94/291 [00:01<00:02, 71.43it/s]Loading weights:  35%|███▌      | 103/291 [00:02<00:02, 72.10it/s]Loading weights:  38%|███▊      | 112/291 [00:02<00:02, 72.76it/s]Loading weights:  42%|████▏     | 121/291 [00:02<00:02, 73.15it/s]Loading weights:  45%|████▍     | 130/291 [00:02<00:02, 73.27it/s]Loading weights:  48%|████▊     | 139/291 [00:02<00:02, 73.09it/s]Loading weights:  51%|█████     | 148/291 [00:02<00:01, 73.07it/s]Loading weights:  54%|█████▍    | 157/291 [00:02<00:01, 73.04it/s]Loading weights:  57%|█████▋    | 166/291 [00:02<00:01, 72.96it/s]Loading weights:  60%|██████    | 175/291 [00:03<00:01, 73.02it/s]Loading weights:  63%|██████▎   | 184/291 [00:03<00:01, 72.82it/s]Loading weights:  66%|██████▋   | 193/291 [00:03<00:01, 72.81it/s]Loading weights:  69%|██████▉   | 202/291 [00:03<00:01, 73.23it/s]Loading weights:  73%|███████▎  | 211/291 [00:03<00:01, 73.75it/s]Loading weights:  76%|███████▌  | 220/291 [00:03<00:00, 74.14it/s]Loading weights:  79%|███████▊  | 229/291 [00:03<00:00, 74.48it/s]Loading weights:  82%|████████▏ | 238/291 [00:03<00:00, 74.40it/s]Loading weights:  85%|████████▍ | 247/291 [00:03<00:00, 74.38it/s]Loading weights:  88%|████████▊ | 256/291 [00:04<00:00, 74.44it/s]Loading weights:  91%|█████████ | 265/291 [00:04<00:00, 74.25it/s]Loading weights:  94%|█████████▍| 274/291 [00:04<00:00, 74.28it/s]Loading weights:  97%|█████████▋| 283/291 [00:04<00:00, 74.13it/s]Loading weights: 100%|██████████| 291/291 [00:04<00:00, 63.99it/s]
+[  81.0s] Loaded unsloth/Meta-Llama-3.1-8B on cuda (32 layers -> [4, 8, 12, 16, 20, 24, 28, 32])
+[  81.0s] 1/5 Zero-shot NLL_base (120 ch + Ch.67 3 variants + Zhiyan 80ch)...
+[ 619.0s]   NLL_base P1=4.4611 vs P2=4.3631, rho=0.055, Ch67={'chengyi': 4.02894, 'liezang': 4.49278, 'wiki_chenggao': 4.11974}
+[ 619.0s] 2/5 Multi-layer frozen probe sweep (raw & <PERSON>-masked)...
+[ 939.2s]   Raw sweep: L4:98.3%(Ch67=76%), L8:96.7%(Ch67=64%), L12:95.0%(Ch67=62%), L16:96.7%(Ch67=53%), L20:95.0%(Ch67=56%), L24:94.2%(Ch67=54%), L28:95.8%(Ch67=70%), L32:95.8%(Ch67=55%)
+[1259.3s]   Msk sweep: L4:97.5%(Ch67=86%), L8:98.3%(Ch67=34%), L12:98.3%(Ch67=51%), L16:97.5%(Ch67=56%), L20:96.7%(Ch67=78%), L24:96.7%(Ch67=85%), L28:96.7%(Ch67=95%), L32:96.7%(Ch67=88%)
+[1329.0s]   Placebo L4 within-Pre80: acc=85.9% auc=0.9389
+[1413.4s]   Placebo L20 within-Pre80: acc=85.9% auc=0.9011
+[1413.4s] 3/5 Cross-lingual full layer sweep (Federalist + Henry VIII) + Federalist QLoRA...
+[1578.6s]   Fed sweep: L4:92.3%(11/12), L8:86.2%(8/12), L12:92.3%(6/12), L16:84.6%(7/12), L20:86.2%(6/12), L24:87.7%(8/12), L28:84.6%(6/12), L32:83.1%(5/12)
+[2000.8s]   Fed QLoRA disputed: 0/12 Madison
+[2031.8s]   H8 sweep:  L4:15/17, L8:15/17, L12:16/17, L16:15/17, L20:15/17, L24:14/17, L28:14/17, L32:14/17
+[2031.8s] 4/5 Starting 5-fold QLoRA RAW on Hongloumeng...
+[raw] fold_0: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[raw] fold_1: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[raw] fold_2: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[raw] fold_3: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[raw] fold_4: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[4879.6s]   Llama QLoRA RAW acc=99.17% ch64=-0.0469 ch67=+0.0246 ch80=-0.0664 ch81=+0.0103
+[4879.6s] 5/5 Starting 5-fold QLoRA MASKED on Hongloumeng...
+[masked] fold_0: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[masked] fold_1: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[masked] fold_2: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[masked] fold_3: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[masked] fold_4: training Pre80 (64 ch) & Post80 (32 ch), eval 24 ch...
+[7724.3s]   Llama QLoRA MASKED acc=99.17% ch64=-0.0436 ch67=+0.0203 ch80=-0.0717 ch81=+0.0056
+[7724.3s] LLAMA ALL DONE!

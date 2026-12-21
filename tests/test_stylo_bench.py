@@ -263,6 +263,16 @@ class TestStyloBench(unittest.TestCase):
         da = v7["deep_audit"]
         self.assertEqual(len(da["shortcut_ablations"]), 6)
         self.assertEqual(da["qlora_prototypes"]["balanced_32v32_seed42"]["acc"], 1.0)
+        # 7. Cross-family replication on Meta-Llama-3.1-8B (zero Ch.54 memorization cliff)
+        cf = sa["cross_family_llama31"]
+        self.assertEqual(cf["changepoints"]["llama_qlora_raw"]["pelt_breakpoints"], [80])
+        self.assertEqual(cf["changepoints"]["llama_qlora_masked"]["pelt_breakpoints"], [80])
+        self.assertLess(cf["changepoints"]["llama_nll_base"]["bayesian_log10_bf10"], 0.0)
+        self.assertGreaterEqual(cf["models"]["llama_qlora_raw"]["accuracy_natural"], 0.99)
+        self.assertGreaterEqual(cf["models"]["llama_qlora_masked"]["accuracy_natural"], 0.99)
+        self.assertGreater(cf["agreement_with_qwen"]["raw_pearson"], 0.85)
+        self.assertLess(cf["ch67_z_relative_to_pre80"]["liezang"], cf["ch67_z_relative_to_pre80"]["wiki_chenggao"])
+        self.assertLess(cf["ch67_z_relative_to_pre80"]["wiki_chenggao"], cf["ch67_z_relative_to_pre80"]["chengyi"])
 
 
 if __name__ == "__main__":

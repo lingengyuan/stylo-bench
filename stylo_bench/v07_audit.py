@@ -313,12 +313,57 @@ def build_full_audit(bm: Dict[str, Any]) -> Dict[str, Any]:
             "adaptation_gain_over_base": gains,
         }
 
+    cross_family = {}
+    llama = v7.get("cross_family_llama31") or {}
+    if llama.get("qlora_nll_curve", {}).get("delta_nll_120"):
+        l_raw = np.asarray(llama["qlora_nll_curve"]["delta_nll_120"], dtype=float)
+        l_msk = np.asarray(llama["masked_person_nll_curve"]["delta_nll_120"], dtype=float)
+        l_base = np.asarray(llama["base_model_nll"]["nll_base_120"], dtype=float)
+        l_l4 = next(r for r in llama["layer_sweep"] if r["layer"] == 4)
+        l_l4_m = next(r for r in llama["masked_layer_sweep"] if r["layer"] == 4)
+        l_p1_mu = float(np.mean(l_raw[:80]))
+        l_p1_sd = float(np.std(l_raw[:80])) or 1e-9
+        c67_raw = (llama.get("ch67_liezang_vs_chengyi_nll") or {}).get("raw") or {}
+        c67_z = {
+            k: round((float(v["delta_nll"]) - l_p1_mu) / l_p1_sd, 2)
+            for k, v in c67_raw.items()
+        }
+        q_raw = np.asarray(ql_raw["delta_nll_120"], dtype=float)
+        q_msk = np.asarray(ql_msk["delta_nll_120"], dtype=float)
+        cross_family = {
+            "model": llama["model"],
+            "models": {
+                "llama_probe_L4_raw": binary_metrics(y, l_l4["oof_probs"], probs=l_l4["oof_probs"]),
+                "llama_probe_L4_masked": binary_metrics(y, l_l4_m["oof_probs"], probs=l_l4_m["oof_probs"]),
+                "llama_qlora_raw": binary_metrics(y, l_raw),
+                "llama_qlora_masked": binary_metrics(y, l_msk),
+            },
+            "changepoints": {
+                "llama_nll_base": changepoint_audit(l_base, "Llama NLL_base"),
+                "llama_probe_L4_raw": changepoint_audit(l_l4["oof_probs"], "Llama L4 raw"),
+                "llama_qlora_raw": changepoint_audit(l_raw, "Llama QLoRA raw"),
+                "llama_qlora_masked": changepoint_audit(l_msk, "Llama QLoRA masked"),
+            },
+            "nll_base_corr_with_dnll": round(float(stats.pearsonr(l_base, l_raw).statistic), 4),
+            "asymmetry_raw": exposure_asymmetry_stats(llama["qlora_nll_curve"]),
+            "asymmetry_masked": exposure_asymmetry_stats(llama["masked_person_nll_curve"]),
+            "ch67_z_relative_to_pre80": c67_z,
+            "agreement_with_qwen": {
+                "raw_pearson": round(float(stats.pearsonr(q_raw, l_raw).statistic), 4),
+                "raw_spearman": round(float(stats.spearmanr(q_raw, l_raw).statistic), 4),
+                "masked_pearson": round(float(stats.pearsonr(q_msk, l_msk).statistic), 4),
+                "masked_spearman": round(float(stats.spearmanr(q_msk, l_msk).statistic), 4),
+            },
+            "mcnemar_llama_qlora_raw_vs_cpu_svm": mcnemar_exact(y, [1 if x > 0 else 0 for x in l_raw], svm_pred),
+        }
+
     return {
         "models": models,
         "paired_comparisons": comparisons,
         "changepoints": changepoints,
         "qlora_exposure_asymmetry": asymmetry,
         "nll_base_confound": nll_base_confound,
+        "cross_family_llama31": cross_family,
     }
 
 
