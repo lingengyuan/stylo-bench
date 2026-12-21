@@ -149,6 +149,37 @@
 
     <!-- 视图 1：文体演变曲线 -->
     <section id="panel-genome" class="space-y-5">
+      <details open id="final-conclusion-card" class="glass-card p-4 sm:p-5">
+        <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-sm sm:text-base font-semibold text-slate-100">
+          <span>研究总结论（v0.7.0 · CPU 统计 × Qwen2.5-7B × Meta-Llama-3.1-8B 三方交叉验证）</span>
+          <span class="text-xs font-normal text-slate-400">点击折叠 / 展开</span>
+        </summary>
+        <div class="mt-3.5 space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p class="p-3 rounded-lg bg-slate-900/80 border border-slate-700/80 text-slate-200">
+            在 4 套《红楼梦》底本上，92 维虚词、字符 n-gram、LZMA 无词表压缩、零标签谱聚类，以及 <code class="text-sky-300">Qwen2.5-7B</code> 与 <code class="text-sky-300">Meta-Llama-3.1-8B</code> 两个独立模型家族，指向同一组结果：第 80 回与第 81 回之间存在稳定的作者风格断崖，不能归因于程高润色、题材变化或大模型预训练记忆；前 80 回内部唯一稳定的异质回目是第 67 回，同样缺脂本的第 64 回仍落在前 80 回文体范围内。
+          </p>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+            <div class="p-3.5 rounded-lg bg-slate-900/60 border border-slate-800 space-y-2">
+              <div class="font-semibold text-sky-300">关于《红楼梦》的四项实证</div>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs text-slate-300">
+                <li><span class="text-slate-100 font-medium">主断点锁定第 80 回：</span>传统统计与双家族模型在古腾堡拼接本、简体通行本与 1792 纯程乙本上均指向第 80 回（<code>p = 0.001</code>，贝叶斯 <code>P(80) = 98.4%–100%</code>）。无记忆断层的 <code>Meta-Llama-3.1-8B</code> 5 折 QLoRA 在前 80 回每 20 回均值保持水平（<code>-0.071 / -0.068 / -0.077 / -0.065</code>），80 回后翻正（<code>+0.046 / +0.069</code>），原始与 <code>&lt;PERSON&gt;</code> 遮盖均达 <code>99.17%</code>（119/120）。</li>
+                <li><span class="text-slate-100 font-medium">程高改写幅度远小于换人：</span>维基文库 80 回纯脂本与 1792 纯程乙本的同回改写距离（<code>0.0479</code>）仅为前 80 与后 40 之间距离（<code>1.0487</code>）的 <code>4.6%</code>（相差约 22 倍）。高频词「得」的跃升有 <code>93.0%</code> 来自程乙本改字，而「笑道、方、皆、怎么、已经、么、咧」有 <code>93.7%–99.7%</code> 来自后 40 回换人。</li>
+                <li><span class="text-slate-100 font-medium">第 67 回与第 64 回表现相反：</span>第 67 回改写最重（<code>0.4712</code>，中位数 11.5 倍），且未经程高改写的列藏本第 67 回本身已偏离前 80 基线（虚词 <code>+2.71σ</code>，Llama QLoRA <code>+3.16σ</code>），程高/程乙改写后进一步推至 <code>+3.24σ/+3.84σ</code> 与 <code>+4.31σ/+4.74σ</code>；分块定位显示列藏本仅开头承接第 66 回一段偏前 80（<code>-0.037</code>），其余 7 段全偏后 40。第 64 回在虚词（<code>+0.14σ</code>）、Impostors（<code>100%</code>）、SVM（<code>2.7%</code>）与 Llama 原始/遮盖 QLoRA（<code>-0.047/-0.044</code>）中均归属前 80 回。</li>
+                <li><span class="text-slate-100 font-medium">排除题材、人名、标点与预训练背书：</span>去诗词、拆旁白/对话、敲除前 65 虚词、遮盖 24,295 处人名及去标点/套话后，准确率仍为 <code>97.5%–99.17%</code>。<code>Qwen2.5-7B</code> 在第 54 回存在预训练熟悉度断层（<code>log10 BF10 = +23.28</code>），剔除该趋势后残差仍于第 80 回断裂（<code>AUC = 0.9075</code>）；换用零断层的 <code>Meta-Llama-3.1-8B</code>（<code>log10 BF10 = -1.0</code>）后结论不变，两家族 120 回 <code>ΔNLL</code> 相关 <code>r = 0.875</code>。</li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-lg bg-slate-900/60 border border-slate-800 space-y-2">
+              <div class="font-semibold text-emerald-300">方法论结论与证据边界</div>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs text-slate-300">
+                <li><span class="text-slate-100 font-medium">CPU 与 LLM 各有胜场：</span>《红楼梦》120 回上 GPU（<code>119/120</code>）相对 CPU 字符 SVM（<code>118/120</code>）仅差第 101 回 1 篇（McNemar <code>p = 1.0</code>），无统计显著优势；短场次《亨利八世》17 场上 <code>Llama-3.1-8B L12</code> 达 <code>16/17 (AUC=1.00)</code>，高于 Qwen（<code>15/17</code>）与 CPU（<code>14/17</code>）；同主题小样本《联邦党人》（51 vs 14 篇）上 CPU 字符 SVM（<code>96.9% / 12/12</code>）仍胜过冻结探针（<code>Llama L4 11/12</code>）与 QLoRA（14 篇少数类过拟合致 <code>0/12</code>）。</li>
+                <li><span class="text-slate-100 font-medium">浅层更稳，单看准确率不足以定案：</span>较浅的 <code>L4</code> 在中文小说与英文政论上均优于 <code>L20–L32</code>；同时，即便零记忆断层的 <code>Llama-3.1-8B</code> 在前 80 回内部切分（第 1–53 回 vs 第 54–80 回）上也能借叙事阶段漂移拿到 <code>AUC = 0.939</code>，因此必须联合变点后验与无预训练基线一起判断。</li>
+                <li><span class="text-slate-100 font-medium">诚实边界（不能证明什么）：</span>文本证据支持“后 40 回与第 67 回主体和前 80 回主体并非同一作者”，但不能仅凭文本单独认定续书人具体是高鹗、程伟元还是无名氏——确认具体署名需要引入候选人确证的白话小说真迹做外部对照。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
       <div class="glass-card p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-semibold text-slate-400 mr-1">切换曲线指标</span>
