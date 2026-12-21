@@ -3854,7 +3854,7 @@
         80
       ],
       "pearson_r_vs_pg24264": 0.9814,
-      "pearson_p_value": 2.122828073261636e-86,
+      "pearson_p_value": 2.1228280732616254e-86,
       "ch64_pg_aff": -0.42624,
       "ch64_simp_aff": -0.41319,
       "ch64_simp_z": -0.385,
@@ -3868,16 +3868,16 @@
       "within_ch1_80": {
         "observed_breakpoint": 18,
         "observed_gain": 0.05910930612790128,
-        "null_mean_gain": 0.018765035559820217,
+        "null_mean_gain": 0.018765035559820228,
         "null_99pct_gain": 0.03214161512924706,
         "p_value": 0.000999000999000999,
         "n_permutations": 1000
       },
       "within_ch81_120": {
         "observed_breakpoint": 21,
-        "observed_gain": 0.08106141450005225,
+        "observed_gain": 0.08106141450005214,
         "null_mean_gain": 0.03516684101906759,
-        "null_99pct_gain": 0.056292932809944525,
+        "null_99pct_gain": 0.05629293280994463,
         "p_value": 0.000999000999000999,
         "n_permutations": 1000,
         "observed_breakpoint_chapter": 101
@@ -4528,7 +4528,7 @@
         "part1_per_1k": 4.751,
         "part2_per_1k": 1.013,
         "cohen_d": -1.754,
-        "p_value": 1.801214750698793e-21,
+        "p_value": 1.8012147506987855e-21,
         "direction": "前80回显著偏高"
       },
       {
@@ -4536,7 +4536,7 @@
         "part1_per_1k": 2.092,
         "part2_per_1k": 0.809,
         "cohen_d": -1.543,
-        "p_value": 1.1172147216102842e-16,
+        "p_value": 1.1172147216102923e-16,
         "direction": "前80回显著偏高"
       },
       {
@@ -4544,7 +4544,7 @@
         "part1_per_1k": 4.664,
         "part2_per_1k": 6.571,
         "cohen_d": 1.377,
-        "p_value": 1.242536397985015e-10,
+        "p_value": 1.2425363979850133e-10,
         "direction": "后40回显著偏高"
       },
       {
@@ -4552,7 +4552,7 @@
         "part1_per_1k": 4.34,
         "part2_per_1k": 7.496,
         "cohen_d": 1.327,
-        "p_value": 2.9091098119591685e-10,
+        "p_value": 2.9091098119591695e-10,
         "direction": "后40回显著偏高"
       },
       {
@@ -4560,7 +4560,7 @@
         "part1_per_1k": 0.191,
         "part2_per_1k": 0.555,
         "cohen_d": 1.255,
-        "p_value": 4.800278158688731e-06,
+        "p_value": 4.800278158688744e-06,
         "direction": "后40回显著偏高"
       },
       {
@@ -4568,7 +4568,7 @@
         "part1_per_1k": 1.433,
         "part2_per_1k": 2.416,
         "cohen_d": 1.143,
-        "p_value": 7.967527612217927e-08,
+        "p_value": 7.967527612217905e-08,
         "direction": "后40回显著偏高"
       },
       {
@@ -4576,7 +4576,7 @@
         "part1_per_1k": 1.185,
         "part2_per_1k": 2.128,
         "cohen_d": 1.143,
-        "p_value": 6.506167877910359e-08,
+        "p_value": 6.506167877910388e-08,
         "direction": "后40回显著偏高"
       },
       {
@@ -4584,7 +4584,7 @@
         "part1_per_1k": 0.01,
         "part2_per_1k": 0.138,
         "cohen_d": 1.129,
-        "p_value": 4.898092058632122e-05,
+        "p_value": 4.8980920586321246e-05,
         "direction": "后40回显著偏高"
       },
       {
@@ -4592,7 +4592,7 @@
         "part1_per_1k": 3.301,
         "part2_per_1k": 1.9,
         "cohen_d": -1.083,
-        "p_value": 5.909350984822601e-09,
+        "p_value": 5.909350984822641e-09,
         "direction": "前80回显著偏高"
       },
       {
@@ -4600,7 +4600,7 @@
         "part1_per_1k": 0.795,
         "part2_per_1k": 0.065,
         "cohen_d": -1.079,
-        "p_value": 1.635772187112679e-11,
+        "p_value": 1.6357721871126836e-11,
         "direction": "前80回显著偏高"
       },
       {
@@ -4616,7 +4616,7 @@
         "part1_per_1k": 2.041,
         "part2_per_1k": 1.332,
         "cohen_d": -1.038,
-        "p_value": 7.534756925103614e-08,
+        "p_value": 7.534756925103625e-08,
         "direction": "前80回显著偏高"
       },
       {
@@ -4624,7 +4624,7 @@
         "part1_per_1k": 0.242,
         "part2_per_1k": 0.582,
         "cohen_d": 1.025,
-        "p_value": 9.543587607099354e-06,
+        "p_value": 9.543587607099365e-06,
         "direction": "后40回显著偏高"
       },
       {
@@ -4632,7 +4632,7 @@
         "part1_per_1k": 0.764,
         "part2_per_1k": 0.326,
         "cohen_d": -0.998,
-        "p_value": 9.754774205146694e-08,
+        "p_value": 9.754774205146674e-08,
         "direction": "前80回显著偏高"
       },
       {
@@ -4640,7 +4640,7 @@
         "part1_per_1k": 2.991,
         "part2_per_1k": 2.082,
         "cohen_d": -0.983,
-        "p_value": 1.87360553287882e-07,
+        "p_value": 1.873605532878823e-07,
         "direction": "前80回显著偏高"
       },
       {
@@ -4648,7 +4648,7 @@
         "part1_per_1k": 8.074,
         "part2_per_1k": 10.762,
         "cohen_d": 0.976,
-        "p_value": 3.3069878256906305e-06,
+        "p_value": 3.306987825690634e-06,
         "direction": "后40回显著偏高"
       },
       {
@@ -4656,7 +4656,7 @@
         "part1_per_1k": 0.014,
         "part2_per_1k": 0.121,
         "cohen_d": 0.957,
-        "p_value": 0.00017337974410546134,
+        "p_value": 0.00017337974410546145,
         "direction": "后40回显著偏高"
       },
       {
@@ -4664,7 +4664,7 @@
         "part1_per_1k": 0.462,
         "part2_per_1k": 0.873,
         "cohen_d": 0.947,
-        "p_value": 1.8837160738697373e-05,
+        "p_value": 1.8837160738697342e-05,
         "direction": "后40回显著偏高"
       },
       {
@@ -4672,7 +4672,7 @@
         "part1_per_1k": 0.753,
         "part2_per_1k": 0.149,
         "cohen_d": -0.946,
-        "p_value": 2.6985759631300603e-09,
+        "p_value": 2.6985759631300438e-09,
         "direction": "前80回显著偏高"
       },
       {
@@ -4680,7 +4680,7 @@
         "part1_per_1k": 5.395,
         "part2_per_1k": 6.908,
         "cohen_d": 0.921,
-        "p_value": 5.106003085583012e-05,
+        "p_value": 5.106003085583015e-05,
         "direction": "后40回显著偏高"
       }
     ],
@@ -4690,7 +4690,7 @@
         "part1_mean": 21.53,
         "part2_mean": 20.95,
         "pct_change": -2.7,
-        "p_value": 0.0781816324373002
+        "p_value": 0.07818163243730016
       },
       {
         "metric": "sent_len_std",
@@ -4704,14 +4704,14 @@
         "part1_mean": 0.61,
         "part2_mean": 0.592,
         "pct_change": -3.0,
-        "p_value": 0.18674875814950814
+        "p_value": 0.1867487581495081
       },
       {
         "metric": "sent_len_median",
         "part1_mean": 18.675,
         "part2_mean": 18.262,
         "pct_change": -2.2,
-        "p_value": 0.18554924295028838
+        "p_value": 0.1855492429502883
       },
       {
         "metric": "sent_len_iqr",
@@ -4725,21 +4725,21 @@
         "part1_mean": 0.186,
         "part2_mean": 0.189,
         "pct_change": 1.4,
-        "p_value": 0.7146458451181569
+        "p_value": 0.7146458451181568
       },
       {
         "metric": "long_sent_ratio",
         "part1_mean": 0.092,
         "part2_mean": 0.079,
         "pct_change": -14.0,
-        "p_value": 0.01875955979198956
+        "p_value": 0.018759559791989566
       },
       {
         "metric": "excl_per_1k",
         "part1_mean": 2.738,
         "part2_mean": 2.452,
         "pct_change": -10.5,
-        "p_value": 0.3069499412713632
+        "p_value": 0.3069499412713629
       },
       {
         "metric": "quest_per_1k",
@@ -4753,7 +4753,7 @@
         "part1_mean": 37.092,
         "part2_mean": 38.204,
         "pct_change": 3.0,
-        "p_value": 0.5327005195279435
+        "p_value": 0.5327005195279433
       }
     ],
     "part1_top_anomalies": [
@@ -5295,7 +5295,7 @@
         "predicted_block": "后40回风格",
         "pc1": -0.3041,
         "pc2": -0.4705,
-        "cusum_fw": -0.0,
+        "cusum_fw": 0.0,
         "sent_len_mean": 21.49,
         "sent_len_cv": 0.608,
         "excl_per_1k": 3.22,
@@ -12175,7 +12175,7 @@
         "predicted_block": "后40回风格",
         "pc1": -0.3041,
         "pc2": -0.4705,
-        "cusum_fw": -0.0,
+        "cusum_fw": 0.0,
         "sent_len_mean": 21.49,
         "sent_len_cv": 0.608,
         "excl_per_1k": 3.22,

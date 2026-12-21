@@ -264,7 +264,8 @@ def _roc_auc_and_curve(y01: np.ndarray, scores: np.ndarray) -> Tuple[float, List
             fp += 1.0
         tprs.append(tp / max(1.0, n_pos))
         fprs.append(fp / max(1.0, n_neg))
-    auc = float(np.trapz(tprs, fprs))
+    _trapz = getattr(np, "trapezoid", getattr(np, "trapz", None))
+    auc = float(_trapz(tprs, fprs))
     # Sample ~21 evenly spaced points for lightweight plotting
     idxs = np.linspace(0, len(tprs) - 1, 21).astype(int)
     curve = [{"fpr": round(float(fprs[i]), 4), "tpr": round(float(tprs[i]), 4)} for i in idxs]

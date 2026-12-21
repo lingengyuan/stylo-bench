@@ -686,6 +686,9 @@ def run_all(repo_root: Path, fetch: bool = False) -> Dict[str, Any]:
     )
     hlm_res["v06_zhiyan"] = zy_res
 
+    results_dir = repo_root / "results"
+    results_dir.mkdir(parents=True, exist_ok=True)
+
     out = {
         "benchmark": "stylo-bench",
         "version": "0.6.0",
@@ -694,8 +697,28 @@ def run_all(repo_root: Path, fetch: bool = False) -> Dict[str, Any]:
         "hongloumeng": hlm_res,
     }
 
-    results_dir = repo_root / "results"
-    results_dir.mkdir(parents=True, exist_ok=True)
+    # v0.7.0 Re-attach cached Colab GPU neural results & recompute statistical/confound audit
+    v07_gpu_path = results_dir / "v07_gpu_results.json"
+    if v07_gpu_path.exists():
+        from .v07_audit import build_full_audit
+
+        v7 = json.loads(v07_gpu_path.read_text(encoding="utf-8"))
+        deep_path = results_dir / "v07_deep_audit.json"
+        if deep_path.exists():
+            v7["deep_audit"] = json.loads(deep_path.read_text(encoding="utf-8"))
+        llama_path = results_dir / "v07_llama_results.json"
+        if llama_path.exists():
+            v7["cross_family_llama31"] = json.loads(llama_path.read_text(encoding="utf-8"))
+        hlm_res["v07_gpu_neural"] = v7
+        cross = v7.get("cross_lingual") or {}
+        if cross.get("federalist"):
+            fed_res["gpu_neural"] = cross["federalist"]
+        if cross.get("henry_viii"):
+            h8_res["gpu_neural"] = cross["henry_viii"]
+        v7["statistical_audit"] = build_full_audit(out)
+        if v7.get("layer_sweep") and v7.get("qlora_nll_curve"):
+            out["version"] = "0.7.0"
+
     (results_dir / "benchmark_results.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8"
     )
