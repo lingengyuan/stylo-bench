@@ -77,8 +77,19 @@
 #panel-zhiyan .data-table { border-collapse: collapse; }
 #panel-zhiyan .data-table th, #panel-zhiyan .data-table td { border-bottom: 1px solid #e2e8f0; padding: 6px 7px; text-align: left; }
 #panel-zhiyan .data-table th { background: #f8fafc; font-weight: 700; color: #334155; }
-
-</style>
+#panel-gpu .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
+#panel-gpu .kpi-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+#panel-gpu .kpi-label { font-size: 12px; color: #64748b; font-weight: 600; margin-bottom: 4px; }
+#panel-gpu .kpi-val { font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+#panel-gpu .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 4px; }
+#panel-gpu .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+#panel-gpu h2 { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+#panel-gpu h3 { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+#panel-gpu .muted { font-size: 13px; color: #475569; line-height: 1.55; margin-bottom: 10px; }
+#panel-gpu .data-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+#panel-gpu .data-table th, #panel-gpu .data-table td { border-bottom: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
+#panel-gpu .data-table th { background: #f8fafc; font-weight: 700; color: #334155; }
+  </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-sky-500/30">
   <!-- 顶部导航 -->
@@ -121,6 +132,9 @@
         </button>
         <button class="tab-btn" data-tab="zhiyan">
           脂本对照与批语
+        </button>
+        <button class="tab-btn" data-tab="gpu">
+          GPU 神经对比 (v0.7)
         </button>
         <button type="button" data-tab="methods" class="tab-btn text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border border-transparent text-slate-300 hover:text-white whitespace-nowrap transition">
           方法与复现
@@ -759,6 +773,40 @@
           <p class="muted">把每千字频次拆成「脂本前80 → 程乙前80（编辑改写）」和「程乙前80 → 程乙后40（换作者）」两步：<strong>「得」93.0% 是程乙本统一改字造成的假象</strong>，而「笑道、方、皆、怎么、已经、么、咧」93.7%–99.7% 来自后 40 回换人。</p>
           <div style="overflow-x:auto;">
             <table class="data-table" id="v6-drift-table" style="width:100%;font-size:12px;"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-gpu" class="hidden space-y-5">
+      <div class="section-head">
+        <h2>神经语言模型文体法医对比（v0.7.0 · CPU 统计范式 vs Colab GPU LLM）</h2>
+        <p class="muted">承接 <code>stylo_bench/gpu_neural.py</code> 与 <code>notebooks/stylo_bench_colab_gpu.ipynb</code>，按 <code>hongloumeng.v07_gpu_neural</code> 契约渲染 Qwen2.5-7B 多层隐藏状态探针、防泄漏 5 折 QLoRA <code>ΔNLL</code>（含 <code>&lt;PERSON&gt;</code> 人名遮盖对照）、第 67 回三抄本对决及英文跨语种黄金集结果。</p>
+      </div>
+      <div id="v7-gpu-empty" class="card">
+        <h3>尚未合入 Colab GPU 实测结果</h3>
+        <p class="muted">当前包锁定在 CPU 基线 <code>v0.6.0</code>。在 Colab GPU 上运行 <code>notebooks/stylo_bench_colab_gpu.ipynb</code> 导出 <code>v07_gpu_results.json</code> 后，执行以下命令合入结果并注入本页面：</p>
+        <pre style="background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:10px;overflow-x:auto;font-size:12px;">python3 -c "from pathlib import Path; from stylo_bench.gpu_neural import merge_v07_into_benchmark; import json; merge_v07_into_benchmark(Path('results/benchmark_results.json'), json.loads(Path('results/v07_gpu_results.json').read_text(encoding='utf-8')))"</pre>
+      </div>
+      <div id="v7-gpu-content" class="hidden space-y-5">
+        <div class="kpi-grid" id="v7-kpi-grid"></div>
+        <div class="card">
+          <h3>1. CPU 统计范式 vs GPU 神经范式总排行榜</h3>
+          <div style="overflow-x:auto;"><table class="data-table" id="v7-leaderboard"></table></div>
+        </div>
+        <div class="card">
+          <h3>2. 多层冻结隐藏层探针扫描（原始 vs &lt;PERSON&gt; 遮盖对照）</h3>
+          <svg id="v7-layer-svg" viewBox="0 0 920 260" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(390px,1fr));gap:18px;">
+          <div class="card">
+            <h3>3A. 5 折 QLoRA 交叉熵差值 ΔNLL（bits/token）</h3>
+            <p class="muted">正值表示后 40 回模型预测更准（更偏后 40 文体）；负值表示更偏前 80 文体。</p>
+            <svg id="v7-qlora-svg" viewBox="0 0 460 240" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+          <div class="card">
+            <h3>3B. 第 67 回三抄本 QLoRA ΔNLL 对决</h3>
+            <div style="overflow-x:auto;"><table class="data-table" id="v7-ch67-table"></table></div>
           </div>
         </div>
       </div>
@@ -1491,8 +1539,9 @@ make test</pre>
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
       });
-      ['genome', 'pca', 'anomalies', 'federalist', 'deep', 'methods'].forEach(t => {
-        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+      ['genome', 'pca', 'anomalies', 'federalist', 'deep', 'extreme', 'frontier', 'zhiyan', 'gpu', 'methods'].forEach(t => {
+        const el = document.getElementById(`panel-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tab);
       });
       if (tab === 'pca') renderPcaTab();
       if (tab === 'anomalies') renderAnomaliesTab();
@@ -2397,6 +2446,109 @@ const V06_DATA = {"source": "中文维基文库《脂砚斋重评石头记》（
         const isArt = r.edit_share_pct >= 50;
         const style = isArt ? "background:rgba(217,119,6,0.12);font-weight:700;" : "";
         return `<tr style="${style}"><td>${r.word}</td><td>${r.zhiyan_p1_per_1k.toFixed(2)}‰</td><td>${r.chengyi_p1_per_1k.toFixed(2)}‰</td><td>${r.chengyi_p2_per_1k.toFixed(2)}‰</td><td>${isArt ? "⚠️ " : ""}${r.edit_share_pct.toFixed(1)}%</td></tr>`;
+      }).join("") + `</tbody>`;
+  }
+})();
+
+// ===== v0.7.0 GPU Neural Forensics Panel =====
+(function initV07Gpu() {
+  const v7 = (typeof HLM !== "undefined" && HLM && HLM.v07_gpu_neural) ? HLM.v07_gpu_neural : null;
+  const emptyEl = document.getElementById("v7-gpu-empty");
+  const contentEl = document.getElementById("v7-gpu-content");
+  if (!v7 || !Array.isArray(v7.layer_sweep) || v7.layer_sweep.length === 0) return;
+
+  if (emptyEl) emptyEl.classList.add("hidden");
+  if (contentEl) contentEl.classList.remove("hidden");
+
+  const ql = v7.qlora_nll_curve || {};
+  const qm = v7.masked_person_nll_curve || {};
+  const kpiEl = document.getElementById("v7-kpi-grid");
+  if (kpiEl) {
+    const cards = [
+      { k: "最佳冻结探针层", v: v7.best_probe_layer != null ? `L${v7.best_probe_layer}` : "—", s: v7.best_probe_accuracy != null ? `10折 CV ${(v7.best_probe_accuracy * 100).toFixed(2)}%` : "" },
+      { k: "QLoRA ΔNLL 准确率", v: ql.accuracy != null ? `${(ql.accuracy * 100).toFixed(2)}%` : "—", s: ql.ch67_delta_nll != null ? `Ch.67 ${ql.ch67_delta_nll >= 0 ? "+" : ""}${ql.ch67_delta_nll.toFixed(3)} bits/tok` : "未跑 QLoRA" },
+      { k: "<PERSON> 遮盖对照", v: qm.accuracy != null ? `${(qm.accuracy * 100).toFixed(2)}%` : "—", s: qm.ch67_delta_nll != null ? `Ch.67 ${qm.ch67_delta_nll >= 0 ? "+" : ""}${qm.ch67_delta_nll.toFixed(3)} bits/tok` : "未跑遮盖对照" },
+      { k: "模型底座", v: (v7.model || "—").split("/").pop(), s: `${v7.n_folds_qlora || 5} 折防泄漏评估` },
+    ];
+    kpiEl.innerHTML = cards.map(c => `<div class="kpi-card"><div class="kpi-label">${c.k}</div><div class="kpi-val">${c.v}</div><div class="kpi-sub">${c.s}</div></div>`).join("");
+  }
+
+  const lbEl = document.getElementById("v7-leaderboard");
+  if (lbEl) {
+    const cross = v7.cross_lingual || {};
+    const fedG = cross.federalist || {};
+    const h8G = cross.henry_viii || {};
+    const bestRow = v7.layer_sweep.find(r => r.layer === v7.best_probe_layer) || v7.layer_sweep[0];
+    const rows = [
+      ["CPU · 字符 1-5g 线性 SVM (v0.5)", "98.33% (118/120)", "2.7% / 85.3% / 0.1% / 98.7%", "96.9% / 12/12", "—"],
+      ["CPU · LZMA NCD (v0.4)", "95.80% (115/120)", "第67回 Z=+4.35", "—", "14/17 (82.4%)"],
+      [`GPU · 冻结探针 L${bestRow.layer}`, `${(bestRow.cv_accuracy * 100).toFixed(2)}%`, bestRow.ch64_prob_p2 != null ? `${(bestRow.ch64_prob_p2*100).toFixed(1)}% / ${(bestRow.ch67_prob_p2*100).toFixed(1)}% / ${(bestRow.ch80_prob_p2*100).toFixed(1)}% / ${(bestRow.ch81_prob_p2*100).toFixed(1)}%` : "—", fedG.hm_10fold_cv_accuracy != null ? `${(fedG.hm_10fold_cv_accuracy*100).toFixed(1)}% / ${fedG.disputed_madison_count}/${fedG.disputed_total}` : "—", h8G.loo_correct != null ? `${h8G.loo_correct}/${h8G.total_segments} (${(h8G.loo_accuracy*100).toFixed(1)}%)` : "—"],
+      ["GPU · QLoRA ΔNLL (原始)", ql.accuracy != null ? `${(ql.accuracy * 100).toFixed(2)}%` : "—", ql.ch64_delta_nll != null ? `${ql.ch64_delta_nll.toFixed(2)} / ${ql.ch67_delta_nll.toFixed(2)} / ${ql.ch80_delta_nll.toFixed(2)} / ${ql.ch81_delta_nll.toFixed(2)}` : "—", "—", "—"],
+      ["GPU · QLoRA ΔNLL (<PERSON>遮盖)", qm.accuracy != null ? `${(qm.accuracy * 100).toFixed(2)}%` : "—", qm.ch64_delta_nll != null ? `${qm.ch64_delta_nll.toFixed(2)} / ${qm.ch67_delta_nll.toFixed(2)} / ${qm.ch80_delta_nll.toFixed(2)} / ${qm.ch81_delta_nll.toFixed(2)}` : "—", "—", "—"],
+    ];
+    lbEl.innerHTML = `<thead><tr><th>方法</th><th>红楼梦 CV/LOO</th><th>第 64 / 67 / 80 / 81 回</th><th>联邦党人 H/M / 争议</th><th>亨利八世 17 场</th></tr></thead><tbody>` +
+      rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join("")}</tr>`).join("") + `</tbody>`;
+  }
+
+  const lSvg = document.getElementById("v7-layer-svg");
+  if (lSvg) {
+    const rawS = v7.layer_sweep;
+    const mskS = v7.masked_layer_sweep || [];
+    const W = 920, H = 260, padL = 52, padR = 24, padT = 26, padB = 34;
+    const xOf = i => padL + (rawS.length > 1 ? (i / (rawS.length - 1)) : 0.5) * (W - padL - padR);
+    const yAcc = v => padT + ((1.0 - Math.max(0.5, Math.min(1.0, v))) / 0.5) * (H - padT - padB);
+    let out = "";
+    [0.5, 0.6, 0.7, 0.8, 0.9, 1.0].forEach(v => {
+      const y = yAcc(v);
+      out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+      out += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${(v*100).toFixed(0)}%</text>`;
+    });
+    const rawPts = rawS.map((r, i) => `${xOf(i).toFixed(1)},${yAcc(r.cv_accuracy).toFixed(1)}`).join(" ");
+    out += `<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="${rawPts}"/>`;
+    rawS.forEach((r, i) => {
+      out += `<circle cx="${xOf(i).toFixed(1)}" cy="${yAcc(r.cv_accuracy).toFixed(1)}" r="4" fill="#2563eb"><title>L${r.layer}: ${(r.cv_accuracy*100).toFixed(2)}%</title></circle>`;
+      out += `<text x="${xOf(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#334155">L${r.layer}</text>`;
+    });
+    if (mskS.length === rawS.length) {
+      const mPts = mskS.map((r, i) => `${xOf(i).toFixed(1)},${yAcc(r.cv_accuracy).toFixed(1)}`).join(" ");
+      out += `<polyline fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,4" points="${mPts}"/>`;
+    }
+    out += `<text x="${padL}" y="15" font-size="11" font-weight="600" fill="#2563eb">━ 原始正文</text>`;
+    if (mskS.length) out += `<text x="${padL + 95}" y="15" font-size="11" font-weight="600" fill="#d97706">┄ &lt;PERSON&gt; 遮盖</text>`;
+    lSvg.innerHTML = out;
+  }
+
+  const qSvg = document.getElementById("v7-qlora-svg");
+  if (qSvg && Array.isArray(ql.delta_nll_120) && ql.delta_nll_120.length === 120) {
+    const rawC = ql.delta_nll_120;
+    const mskC = Array.isArray(qm.delta_nll_120) && qm.delta_nll_120.length === 120 ? qm.delta_nll_120 : null;
+    const allV = mskC ? rawC.concat(mskC) : rawC;
+    const lo = Math.min(-0.2, ...allV) * 1.1;
+    const hi = Math.max(0.2, ...allV) * 1.1;
+    const W = 460, H = 240, padL = 44, padR = 14, padT = 18, padB = 28;
+    const xOf = i => padL + (i / 119) * (W - padL - padR);
+    const yOf = v => padT + ((hi - v) / Math.max(1e-6, hi - lo)) * (H - padT - padB);
+    let out = `<line x1="${padL}" y1="${yOf(0).toFixed(1)}" x2="${W - padR}" y2="${yOf(0).toFixed(1)}" stroke="#64748b" stroke-width="1"/>`;
+    out += `<line x1="${xOf(79).toFixed(1)}" y1="${padT}" x2="${xOf(79).toFixed(1)}" y2="${H - padB}" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.2"/>`;
+    out += `<polyline fill="none" stroke="#2563eb" stroke-width="1.7" points="${rawC.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ")}"/>`;
+    if (mskC) {
+      out += `<polyline fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3" points="${mskC.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ")}"/>`;
+    }
+    [1, 40, 67, 80, 120].forEach(ch => {
+      out += `<text x="${xOf(ch - 1).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#475569">${ch}</text>`;
+    });
+    qSvg.innerHTML = out;
+  }
+
+  const c67El = document.getElementById("v7-ch67-table");
+  if (c67El && v7.ch67_liezang_vs_chengyi_nll) {
+    const rawC67 = v7.ch67_liezang_vs_chengyi_nll.raw || {};
+    const mskC67 = v7.ch67_liezang_vs_chengyi_nll.masked || {};
+    const labels = [["liezang", "列藏本"], ["wiki_chenggao", "维基程高本"], ["chengyi", "纯程乙本"]];
+    c67El.innerHTML = `<thead><tr><th>抄本</th><th>原始 ΔNLL</th><th>原始 Pre/Post</th><th>遮盖 ΔNLL</th></tr></thead><tbody>` +
+      labels.filter(([k]) => rawC67[k]).map(([k, name]) => {
+        const r = rawC67[k], m = mskC67[k];
+        return `<tr><td>${name}</td><td>${r.delta_nll >= 0 ? "+" : ""}${r.delta_nll.toFixed(4)}</td><td>${r.nll_pre80.toFixed(3)} / ${r.nll_post80.toFixed(3)}</td><td>${m ? (m.delta_nll >= 0 ? "+" : "") + m.delta_nll.toFixed(4) : "—"}</td></tr>`;
       }).join("") + `</tbody>`;
   }
 })();

@@ -53,7 +53,7 @@ class TestStyloBench(unittest.TestCase):
 
     def test_v03_five_forensic_modules(self) -> None:
         data = json.loads((REPO_ROOT / "results/benchmark_results.json").read_text(encoding="utf-8"))
-        self.assertIn(data["version"], ("0.3.0", "0.4.0", "0.5.0", "0.6.0"))
+        self.assertIn(data["version"], ("0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0"))
         adv = data["hongloumeng"]["v03_advanced"]
 
         # 1. Prose-Only control still nails Ch. 80
@@ -85,7 +85,7 @@ class TestStyloBench(unittest.TestCase):
     def test_v04_extreme_forensic_modules(self):
         res_path = Path(__file__).resolve().parents[1] / "results" / "benchmark_results.json"
         data = json.loads(res_path.read_text(encoding="utf-8"))
-        self.assertIn(data["version"], ("0.4.0", "0.5.0", "0.6.0"))
+        self.assertIn(data["version"], ("0.4.0", "0.5.0", "0.6.0", "0.7.0"))
         v4 = data["hongloumeng"]["v04_extreme"]
         dn = v4["dialogue_vs_narration"]["layers"]
         self.assertEqual(dn["narration_only"]["primary_breakpoint"], 80)
@@ -108,7 +108,7 @@ class TestStyloBench(unittest.TestCase):
     def test_v05_frontier_modules(self):
         res_path = Path(__file__).resolve().parents[1] / "results" / "benchmark_results.json"
         data = json.loads(res_path.read_text(encoding="utf-8"))
-        self.assertIn(data["version"], ("0.5.0", "0.6.0"))
+        self.assertIn(data["version"], ("0.5.0", "0.6.0", "0.7.0"))
         v5 = data["hongloumeng"]["v05_frontier"]
         # 1. Bayesian CPD posterior
         self.assertEqual(v5["bayesian_cpd"]["fw92"]["map_breakpoint"], 80)
@@ -134,7 +134,7 @@ class TestStyloBench(unittest.TestCase):
     def test_v06_zhiyan_editing_vs_authorship(self):
         res_path = Path(__file__).resolve().parents[1] / "results" / "benchmark_results.json"
         data = json.loads(res_path.read_text(encoding="utf-8"))
-        self.assertEqual(data["version"], "0.6.0")
+        self.assertIn(data["version"], ("0.6.0", "0.7.0"))
         zy = data["hongloumeng"]["v06_zhiyan"]
         self.assertGreater(zy["total_main_chars"], 450000)
         self.assertGreater(zy["total_comment_blocks"], 3000)
@@ -147,6 +147,90 @@ class TestStyloBench(unittest.TestCase):
         sd = zy["ch67_dual_manuscript_showdown"]
         self.assertGreater(sd["ch67_liezang_z"], 2.0)
         self.assertGreater(sd["ch67_chengyi_z"], sd["ch67_liezang_z"])
+
+    def test_v07_gpu_neural_helpers(self) -> None:
+        import tempfile
+
+        from stylo_bench.gpu_neural import (
+            build_v07_payload,
+            compute_chunk_ranges,
+            load_checkpoint,
+            make_fold_seed,
+            mask_person_entities,
+            merge_v07_into_benchmark,
+            resolve_layer_indices,
+            save_checkpoint_atomic,
+            stratified_kfold_indices,
+            summarize_delta_nll_curve,
+        )
+
+        # 1. Longest-first masking keeps core style markers intact and avoids ordinary nouns.
+        raw = "贾宝玉笑道：林黛玉和晴雯怎么已经走了？桂花与珍珠还在。"
+        masked, count = mask_person_entities(raw)
+        self.assertEqual(count, 3)
+        self.assertEqual(masked, "<PERSON>笑道：<PERSON>和<PERSON>怎么已经走了？桂花与珍珠还在。")
+
+        # 2. Full-sequence chunking covers start and end and respects max_chunks.
+        self.assertEqual(compute_chunk_ranges(500, max_len=1024), [(0, 500)])
+        chunks = compute_chunk_ranges(5000, max_len=1024, max_chunks=4)
+        self.assertEqual(len(chunks), 4)
+        self.assertEqual(chunks[0][0], 0)
+        self.assertEqual(chunks[-1][1], 5000)
+
+        # 3. Fold/arm seeds are deterministic and distinct across folds and arms.
+        s0_pre = make_fold_seed(42, 0, "raw_pre")
+        self.assertEqual(s0_pre, make_fold_seed(42, 0, "raw_pre"))
+        self.assertNotEqual(s0_pre, make_fold_seed(42, 0, "raw_post"))
+        self.assertNotEqual(s0_pre, make_fold_seed(42, 1, "raw_pre"))
+
+        # 4. Stratified 5-fold partitions 80/40 cleanly with zero overlap.
+        y = [0] * 80 + [1] * 40
+        splits = stratified_kfold_indices(y, n_splits=5, seed=42)
+        seen_val = []
+        for tr, va in splits:
+            self.assertEqual(set(tr) & set(va), set())
+            self.assertEqual(sum(y[i] == 1 for i in va), 8)
+            seen_val.extend(va)
+        self.assertEqual(sorted(seen_val), list(range(120)))
+
+        # 5. Layer filtering handles 28-layer models cleanly.
+        self.assertEqual(resolve_layer_indices(28), [4, 8, 12, 16, 20, 24, 28])
+        self.assertEqual(resolve_layer_indices(12), [4, 8, 12])
+
+        # 6. Atomic checkpoint, payload schema, and isolated benchmark merge.
+        delta = [-0.2] * 80 + [0.3] * 40
+        delta[66] = 0.25
+        summary = summarize_delta_nll_curve(delta, split=80)
+        self.assertAlmostEqual(summary["accuracy"], 119 / 120, places=4)
+        self.assertGreater(summary["ch67_z"], 2.0)
+
+        payload = build_v07_payload(
+            model_id="Qwen/Qwen2.5-7B",
+            layer_sweep=[{"layer": 16, "cv_accuracy": 0.95, "roc_auc": 0.98}],
+            qlora_nll_curve=summary,
+            masked_person_nll_curve=summary,
+            ch67_liezang_vs_chengyi_nll={"raw": {}, "masked": {}},
+        )
+        self.assertEqual(payload["best_probe_layer"], 16)
+        with tempfile.TemporaryDirectory() as tmp:
+            ckpt = Path(tmp) / "ckpt.json"
+            save_checkpoint_atomic(ckpt, {"raw": {"fold_0": {"ok": True}}})
+            self.assertTrue(load_checkpoint(ckpt)["raw"]["fold_0"]["ok"])
+            bm_out = Path(tmp) / "bm.json"
+            merged = merge_v07_into_benchmark(REPO_ROOT / "results/benchmark_results.json", payload, out_path=bm_out)
+            self.assertEqual(merged["version"], "0.7.0")
+            self.assertIn("v07_gpu_neural", merged["hongloumeng"])
+
+    def test_v07_gpu_neural_forensics(self) -> None:
+        data = json.loads((REPO_ROOT / "results/benchmark_results.json").read_text(encoding="utf-8"))
+        v7 = data["hongloumeng"].get("v07_gpu_neural")
+        if not v7:
+            self.skipTest("v0.7.0 Colab GPU results not yet merged into results/benchmark_results.json")
+        self.assertIn("layer_sweep", v7)
+        self.assertIn("qlora_nll_curve", v7)
+        self.assertIn("masked_person_nll_curve", v7)
+        self.assertIn("ch67_liezang_vs_chengyi_nll", v7)
+        self.assertGreater(len(v7["layer_sweep"]), 0)
 
 
 if __name__ == "__main__":
